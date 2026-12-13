@@ -1,0 +1,41 @@
+
+name: Build CART3R VR Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "CART3R_VR_Project_Source.zip"
+      - ".github/workflows/build-cart3r.yml"
+
+jobs:
+  build:
+    name: Unity Android build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Extract Unity project source
+        run: unzip -o CART3R_VR_Project_Source.zip -d .
+
+      - name: Build Android APK
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          projectPath: CART3R_VR
+          targetPlatform: Android
+          buildsPath: build
+          buildName: CART3R_VR
+          androidAppBundle: false
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CART3R-VR-Android-APK
+          path: build/Android/*.apk
+          if-no-files-found: error
+          
