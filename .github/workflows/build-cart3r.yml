@@ -30,7 +30,8 @@ jobs:
           targetPlatform: Android
           buildsPath: build
           buildName: CART3R_VR
-          androidAppBundle: false
+          androidExportType: androidPackage
+          allowDirtyBuild: true
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
