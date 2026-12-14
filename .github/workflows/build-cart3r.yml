@@ -37,5 +37,4 @@ jobs:
         with:
           name: CART3R-VR-Android-APK
           path: build/Android/*.apk
-          if-no-files-found: 
-                    if-no-files-found: error
+          if-no-files-found: error
